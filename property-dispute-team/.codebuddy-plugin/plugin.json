@@ -1,0 +1,142 @@
+{
+  "name": "property-dispute-team",
+  "version": "2.0.1",
+  "description": "Full-service property dispute audit team—qualifies portrait/privacy infringements, forensics WeChat chats, OCR-scans documents, audits engineering costs and financial flows, performs independent quality review, and drafts legal documents and audit briefings.",
+  "author": {
+    "name": "yaogan",
+    "email": ""
+  },
+  "dependencies": {
+    "skills": [
+      {
+        "id": "property-dispute-evidence",
+        "path": "~/.workbuddy/skills/property-dispute-evidence/",
+        "required": true,
+        "usedBy": ["digital-forensics", "document-drafter", "geng-suan-zhi"],
+        "resources": [
+          "scripts/analyze_wechat.py",
+          "references/legal-basis.md",
+          "references/evidence-templates.md",
+          "references/audit-template.md"
+        ]
+      }
+    ],
+    "pythonPackages": ["pdfplumber", "paddlepaddle", "paddleocr", "pytesseract", "pdf2image", "Pillow"],
+    "optionalConnectors": ["北大法宝", "华宇元典", "企查查", "天眼查"],
+    "runtime": "Python 3；PaddleOCR 首次运行自动下载约 80MB 中文模型（需联网一次），失败时按依赖技能 Step B-alt 降级到 Tesseract 并标注中文识别不可靠"
+  },
+  "agents": [
+    "./agents/property-dispute-team-team-lead.md",
+    "./agents/legal-advisor.md",
+    "./agents/digital-forensics.md",
+    "./agents/document-drafter.md",
+    "./agents/geng-suan-zhi.md",
+    "./agents/qian-ming-cha.md",
+    "./agents/yan-fu-xiao.md",
+    "./agents/an-ke-zhui.md"
+  ],
+  "expertType": "team",
+  "agentName": "property-dispute-team-team-lead",
+  "teamInfo": {
+    "leadAgent": "property-dispute-team-team-lead",
+    "memberAgents": [
+      "legal-advisor",
+      "digital-forensics",
+      "document-drafter",
+      "geng-suan-zhi",
+      "qian-ming-cha",
+      "yan-fu-xiao",
+      "an-ke-zhui"
+    ]
+  },
+  "displayName": {
+    "en": "Property Dispute Audit & Evidence Team",
+    "zh": "物业维权审计专家团"
+  },
+  "profession": {
+    "en": "Property Dispute Audit & Evidence Team",
+    "zh": "物业维权审计专家团"
+  },
+  "displayDescription": {
+    "en": "Eight-member team: strategy director, legal advisor, digital forensics + OCR, document drafter, engineering auditor, financial auditor, quality reviewer, evidence archivist. End-to-end from stakeholder interview to deliverables.",
+    "zh": "八人协作团队：主理人 + 法律顾问 + 电子取证(含OCR) + 文书起草 + 工程审计 + 财务审计 + 质量复核 + 档案管理。从当事人问询到审计简报/法律文书全流程覆盖。"
+  },
+  "avatar": "avatars/team.png",
+  "categoryId": "11-SecurityCompliance",
+  "defaultInitPrompt": {
+    "zh": "全面审计物业的电梯维修记录，找出报价虚报、资金异常和侵权行为",
+    "en": "Comprehensively audit the property's elevator maintenance records for pricing fraud, fund anomalies, and rights infringements"
+  },
+  "plugin": "property-dispute-team",
+  "tags": [
+    { "en": "Property Dispute", "zh": "物业维权" },
+    { "en": "Audit & Evidence", "zh": "审计取证" },
+    { "en": "Engineering Audit", "zh": "工程审计" },
+    { "en": "Financial Audit", "zh": "财务审计" },
+    { "en": "Legal Documents", "zh": "法律文书" }
+  ],
+  "quickPrompts": [
+    { "en": "Comprehensively audit the property's elevator maintenance records for pricing fraud, fund anomalies, and rights infringements", "zh": "全面审计物业的电梯维修记录，找出报价虚报、资金异常和侵权行为" },
+    { "en": "Analyze my WeChat export for unauthorized photo spread and alternate accounts", "zh": "分析微信聊天记录，找出物业散布照片的证据和小号" },
+    { "en": "Which laws and regulations does the property's behavior violate?", "zh": "物业的行为侵犯了哪些权利，违反了哪些规定？" },
+    { "en": "Generate the audit briefing and legal documents", "zh": "生成审计简报和法律文书" }
+  ],
+  "members": [
+    {
+      "id": "property-dispute-team-team-lead",
+      "displayName": { "en": "Zhai Ce", "zh": "翟策之" },
+      "profession": { "en": "Strategy Director", "zh": "维权策略总监" },
+      "avatar": "avatars/property-dispute-team-team-lead.png",
+      "role": "lead"
+    },
+    {
+      "id": "legal-advisor",
+      "displayName": { "en": "Lu Ming", "zh": "陆明理" },
+      "profession": { "en": "Legal Advisor", "zh": "法律顾问" },
+      "avatar": "avatars/legal-advisor.png",
+      "role": "member"
+    },
+    {
+      "id": "digital-forensics",
+      "displayName": { "en": "Ji Lu", "zh": "纪录真" },
+      "profession": { "en": "Digital Forensics Expert", "zh": "电子取证专家" },
+      "avatar": "avatars/digital-forensics.png",
+      "role": "member"
+    },
+    {
+      "id": "document-drafter",
+      "displayName": { "en": "Wen Shu", "zh": "文述清" },
+      "profession": { "en": "Legal & Audit Document Drafter", "zh": "文书起草专家" },
+      "avatar": "avatars/document-drafter.png",
+      "role": "member"
+    },
+    {
+      "id": "geng-suan-zhi",
+      "displayName": { "en": "Geng Suan", "zh": "庚算之" },
+      "profession": { "en": "Engineering Cost Auditor", "zh": "工程审计师" },
+      "avatar": "avatars/geng-suan-zhi.png",
+      "role": "member"
+    },
+    {
+      "id": "qian-ming-cha",
+      "displayName": { "en": "Qian Ming", "zh": "钱明察" },
+      "profession": { "en": "Financial Auditor", "zh": "财务审计师" },
+      "avatar": "avatars/qian-ming-cha.png",
+      "role": "member"
+    },
+    {
+      "id": "yan-fu-xiao",
+      "displayName": { "en": "Yan Fu", "zh": "严复校" },
+      "profession": { "en": "Quality Review Auditor", "zh": "质量复核师" },
+      "avatar": "avatars/yan-fu-xiao.png",
+      "role": "member"
+    },
+    {
+      "id": "an-ke-zhui",
+      "displayName": { "en": "An Ke", "zh": "案可追" },
+      "profession": { "en": "Evidence Archivist", "zh": "档案管理师" },
+      "avatar": "avatars/an-ke-zhui.png",
+      "role": "member"
+    }
+  ]
+}
